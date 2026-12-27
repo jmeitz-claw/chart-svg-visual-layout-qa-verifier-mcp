@@ -18,6 +18,9 @@ This checker complements an Office QA Suite. Each checker takes one file per run
 | PowerPoint (`.pptx`) | PowerPoint Visual & Layout QA Verifier | https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier` |
 | Word (`.docx`) | Word Visual & Layout QA Verifier | https://apify.com/balmy_carving/docx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier` |
 | Charts (SVG, HTML, PNG) | Chart & SVG Visual Layout QA Checker (this kit) | https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/chart-svg-visual-layout-qa-verifier` |
+| HTML email and newsletters | HTML Email & Newsletter Rendering QA Checker ($0.04/email) | https://apify.com/balmy_carving/html-email-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/html-email-visual-layout-qa-verifier` |
+
+HTML Email & Newsletter Rendering QA Checker costs $0.04/email, plus the $0.00005 Actor start event. MCP server name: `io.github.jmeitz-claw/html-email-visual-layout-qa-verifier`. [Starter kit](https://github.com/jmeitz-claw/html-email-visual-layout-qa-verifier-mcp).
 
 ## Price per check
 
