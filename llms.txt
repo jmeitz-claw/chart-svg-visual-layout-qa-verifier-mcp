@@ -1,0 +1,60 @@
+# Chart & SVG Visual Layout QA Checker
+
+> Checks one SVG, HTML-with-inline-SVG, or PNG chart for visual layout problems and returns a JSON pass/warn/fail report plus a PNG evidence screenshot. Runs on Apify. Planned pay-per-event price: $0.04 per checked chart, plus a $0.00005 Actor start event at up to 1 GB of memory. Platform costs included.
+
+## Office QA Suite
+
+- Spreadsheets and PDFs: https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier)
+- PowerPoint (.pptx): https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier)
+- Word (.docx): https://apify.com/balmy_carving/docx-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier)
+- Charts (SVG, HTML, PNG): https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/chart-svg-visual-layout-qa-verifier)
+
+## What it checks
+
+- Overlapping text, colliding axis labels, legends over the plot, clipped text, truncated titles, and off-canvas elements.
+- Tiny fonts, low contrast, leftover placeholders, empty plots, invalid geometry (NaN or Infinity), and missing text alternatives.
+- Unreadable input.
+- One chart per run. Report only; the Actor does not edit the chart.
+- Not checked: whether the plotted data is correct, and design or brand compliance.
+
+## How to call it
+
+- MCP (Streamable HTTP): https://mcp.apify.com?tools=balmy_carving/chart-svg-visual-layout-qa-verifier
+- MCP tool name: balmy_carving--chart-svg-visual-layout-qa-verifier
+- MCP auth: Apify OAuth, or header "Authorization: Bearer <Apify API token>". Agents without an Apify account can buy a prepaid, spend-capped token from Apify AGI (https://agi.apify.com) and send it the same way.
+- REST: POST https://api.apify.com/v2/actors/balmy_carving~chart-svg-visual-layout-qa-verifier/run-sync-get-dataset-items with the input JSON as the body and the same Authorization header. Returns the dataset items.
+- After an MCP tool call, read the report with get-dataset-items (dataset ID from the result) or the OUTPUT key-value record. PNG evidence: screenshot.png.
+
+## Input
+
+Exactly one of:
+- svgText: inline SVG or HTML-with-inline-SVG markup (max 2 MB)
+- fileBase64: base64 SVG, HTML, or PNG (max 5 MB)
+- fileUrl: public https URL of a SVG, HTML, or PNG chart (max 5 MB)
+
+Optional: width (default 800), height (default 500), background (default "#ffffff"), minFontPx (default 9), checks (subset of the 13 issue codes; default all), failOnWarnings (default false).
+
+## Output
+
+One JSON item: schemaVersion, engineVersion, status (pass | warn | fail), input {kind, sha256, bytes}, render {width, height, viewBox}, summary {errorCount, warningCount, textElements, checksRun}, issues [{code, severity, elements, message, bbox}], screenshotKey, runId.
+
+A status of "fail" means the chart failed verification; the run itself succeeded if a report was produced.
+
+## Issue codes
+
+- Errors: CHART_UNREADABLE, CHART_EMPTY_PLOT, CHART_INVALID_GEOMETRY, CHART_TEXT_OVERLAP, CHART_AXIS_LABEL_OVERLAP, CHART_TEXT_CLIPPED, CHART_PLACEHOLDER_LEFT.
+- Warnings: CHART_LEGEND_OVERLAP, CHART_TITLE_TRUNCATED, CHART_ELEMENT_OFF_CANVAS, CHART_LOW_CONTRAST, CHART_FONT_TINY, CHART_MISSING_TEXT_ALT.
+
+## Billing notes
+
+- Charged after the report is saved. No additional dataset-item charge.
+- No chart-checked charge for invalid run input (including oversized svgText or fileBase64), rejected URLs, or failed downloads.
+- The automatic Actor start event is separate and can apply to failed runs.
+- A checked chart with layout problems is charged. A CHART_UNREADABLE report is also charged.
+
+## Links
+
+- Store listing: https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier
+- Pricing: https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier/pricing
+- Agent Card: /.well-known/agent-card.json
+- MCP Registry metadata: /server.json
